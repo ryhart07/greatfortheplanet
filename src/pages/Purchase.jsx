@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useState } from "react";
 import { usePageTitle } from "../hooks/pageTitle";
 
@@ -20,7 +21,9 @@ export default function PurchasePage() {
   const totalCost = (adjustedTotal / 1000) * ratePer1000;
 
   const formatLbs = (value) => `${value.toLocaleString()} lbs`;
-  const formatPounds = (value) => `£${value.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  const formatPounds = (value) => `£${value.toLocaleString(undefined, { 
+    minimumFractionDigits: 2, maximumFractionDigits: 2 
+  })}`;
 
   function commitPeopleValue(rawValue) {
     if (rawValue === "") {
@@ -120,7 +123,14 @@ export default function PurchasePage() {
                 </div>
                 {people === maxPeople && (
                   <div className="over-people-limit">
-                    <span className="over-limit-text">Max {maxPeople.toLocaleString()} people</span>
+                    <p className="over-limit-text">
+                      Maximum people reached.
+                    </p>
+                    <p className="over-limit-text">
+                      Please 
+                      <Link to="/aboutus"> Contact Support </Link> 
+                      for larger purchases.
+                    </p>
                   </div>
                 )}
                 <input
@@ -235,7 +245,7 @@ export default function PurchasePage() {
                   </span>
                 </div>
                 <div className="calc-purchase-div">
-                  <button className="calc-purchase-btn link-btn">PURCHASE</button>
+                  <button className="calc-purchase-btn link-btn">ADD TO CART</button>
                 </div>
               </div>
             </div>

@@ -809,3 +809,86 @@
 		gap: 22px;
 	}
 }
+
+@media (min-width: 1440px) {
+  .impact-fact {
+    font-size: clamp(1.7rem, 2.2vw, 2.5rem);
+    max-width: 540px;
+    padding: 48px 36px 32px 36px;
+    border-radius: 28px;
+    margin: 28px 0 0 0;
+  }
+  .impact-fact-emoji {
+    font-size: clamp(3.5rem, 5vw, 5.1rem);
+    line-height: clamp(3.7rem, 5.2vw, 5.5rem);
+    width: clamp(3.7rem, 5.2vw, 5.5rem);
+    height: clamp(3.7rem, 5.2vw, 5.5rem);
+    margin-bottom: 16px;
+  }
+  .impact-fact-text {
+    font-size: clamp(1.1rem, 1.5vw, 1.6rem);
+    line-height: 1.35;
+  }
+  .calc-mini-card {
+    padding: 38px 32px;
+    border-radius: 22px;
+  }
+  .calc-row-big .calc-highlight {
+    font-size: clamp(2.1rem, 3vw, 2.75rem);
+    font-weight: 900;
+    color: var(--green);
+  }
+  .calc-row-big .calc-muted-big {
+    font-size: clamp(1.2rem, 2vw, 1.7rem);
+    font-weight: 700;
+    color: rgba(243, 244, 246, 0.85);
+  }
+  .calc-mini-card-title,
+  .calc-mini-title {
+    font-size: clamp(2rem, 2.7vw, 2.4rem);
+    line-height: 1.2;
+  }
+  .calc-btn {
+    font-size: 26px;
+    padding: 24px 32px;
+  }
+  .calc-input,
+  .calc-input--card {
+    font-size: clamp(1.2rem, 1.8vw, 1.75rem);
+    height: 68px;
+    padding: 18px 28px;
+  }
+  .individuals-offset-card {
+    padding: 38px 32px;
+  }
+  .individuals-offset-title {
+    font-size: 44px;
+    font-weight: 800;
+    margin-bottom: 18px !important;
+  }
+  .individuals-offset-amount {
+    font-size: 36px;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+  .individuals-offset-co2 {
+    font-size: 22px;
+  }
+  .left-of-card {
+    font-size: clamp(1.2rem, 1.8vw, 1.75rem);
+  }
+  .left-of-card .subheading-in-card {
+    font-size: clamp(1.7rem, 2.5vw, 2.4rem);
+    font-weight: 800;
+    margin-bottom: 22px;
+  }
+  .left-of-card .individual-calc-paragraph,
+  .left-of-card .paragraph-in-card {
+    font-size: clamp(1.2rem, 1.8vw, 1.75rem);
+    line-height: 1.7;
+  }
+  .left-of-card .explain-calculate {
+    font-size: clamp(1.1rem, 1.5vw, 1.4rem);
+    margin-top: 16px;
+  }
+}

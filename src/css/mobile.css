@@ -533,3 +533,41 @@
 		padding: 0 10px;
 	}
 }
+
+@media (max-width: 700px) {
+  .impact-fact {
+    max-width: 100%;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 16px 8px 12px 8px;
+    font-size: 16px;
+    border-radius: 14px;
+    margin: 10px 0 0 0;
+  }
+  .impact-fact-emoji {
+    font-size: 32px;
+    line-height: 44px;
+    width: 44px;
+    height: 44px;
+    margin-bottom: 4px;
+  }
+  .impact-fact-text {
+    font-size: 14px;
+    line-height: 1.3;
+  }
+  .calc-highlight {
+    font-size: 15px;
+    word-break: normal;
+    white-space: nowrap;
+  }
+  .calc-row-big .calc-highlight {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--green);
+  }
+  .calc-row-big .calc-muted-big {
+    font-size: 14px;
+    font-weight: 600;
+    color: rgba(243, 244, 246, 0.78);
+  }
+}

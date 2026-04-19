@@ -61,7 +61,7 @@ export default function AboutUsPage() {
               Standard, Climate Action Reserve, or American Carbon Registry.
             </p>
           </div>
-          <div className="bottom-of-card">
+          <div className="bottom-of-card partner-logos">
             <div className="links-to-pages-in-card">
               <div className="text-to-business-page-in-card">
                 <div className="primary-text">

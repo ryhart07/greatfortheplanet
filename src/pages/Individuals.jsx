@@ -12,6 +12,27 @@ export default function IndividualsPage() {
   const amountOfPounds = carbonOffset * 1000;
   const estimatedCost = (carbonOffset * carbonOffsetPrice).toFixed(2);
 
+  const formatLbs = (value) => `${value.toLocaleString()} lbs`;
+  const formatPounds = (value) => `£${value.toLocaleString(undefined, { 
+    minimumFractionDigits: 2, maximumFractionDigits: 2 
+  })}`;
+
+  function carsOffsetValue() {
+    const carsPerDay = Math.floor(amountOfPounds / 27);
+    // EPA: 1 car emits ~10,000 lbs CO2/year, ~27 lbs/day
+    return (
+      <>
+        Your offset is equal to removing{' '}
+        <span className="impact-fact-highlight">{carsPerDay.toLocaleString()}</span>
+        {` car${carsPerDay === 1 ? '' : 's'} from the road for a day.`}
+        <br />
+        <span className="impact-fact-note">
+          (EPA: 1 car emits ~10,000 lbs CO₂/year, ~27 lbs/day)
+        </span>
+      </>
+    );
+  }
+
   function commitCarbonOffsetValue(rawValue) {
     if (rawValue === "") {
       setCarbonOffset(1);
@@ -152,50 +173,105 @@ export default function IndividualsPage() {
             Calculate Your Carbon Footprint
           </h2>
           <hr className="card-seperator-line" />
-          <div className="subheading-in-card">
-            <p className="paragraph-in-card individual-calc-paragraph">
-              For Customers seeking a more customised approach, our Quick Calculator 
-              gives easy access to Carbon Emissions Data.
-            </p>
-            <p className="paragraph-in-card individual-calc-paragraph">
-              £6.99 per 1000lbs of CO2
-            </p>
-            <p>
-              Enter your quantity in 1000 lbs increments below. (For example, to offset 
-              20,000 lbs, enter a quantity of “20”)
-            </p>
-          </div>
-          <div className="left-of-card">
-            <input 
-              type="number" 
-              className="carbon-calc-input" 
-              placeholder="Enter your details to calculate your footprint" 
-              value={carbonOffsetInput}
-              onFocus={handleCarbonFocus}
-              onChange={handleCarbonOffsetChange}
-              onBlur={() => commitCarbonOffsetValue(carbonOffsetInput)}
-              onKeyDown={handleCarbonOffsetKeyDown}
-              onPaste={handleCarbonOffsetPaste}
-              min={1}
-              max={maxCarbonOffset}
-              inputMode="numeric"
-            />
-          </div>
-          <div className="right-of-card">
-            <p className="paragraph-in-card individual-calc-total">
-              Amount of pounds: {amountOfPounds} lbs
-            </p>
-            <p className="paragraph-in-card individual-calc-total">
-              Estimated Cost: £{estimatedCost}
-            </p>
-          </div>
-          <div className="explain-calculate">
-            <p className="paragraph-in-card individual-calc-paragraph">
-              The average citizen in Western Countries produces between 18- 42,000 lbs. 
-              of Greenhouse Gas emissions each year, or about 1,500 to 3,500 lbs each 
-              month. This is equivalent to the emissions from driving a car for 20,000 
-              miles or more.
-            </p>
+          <div className="inside-of-card inside-card">
+            <div className="right-of-card">
+              <p className="paragraph-in-card">
+                For Customers seeking a more customised approach, our Quick Calculator 
+                gives easy access to Carbon Emissions Data.
+              </p>
+              <div className="calc-two-mini-cards">
+                <div className="purchased-carbon calc-mini-card individuals-offset-card">
+                  <h3 className="calc-mini-header individuals-offset-title">Your Offset</h3>
+                  <span className="calc-mini-header-amount individuals-offset-amount">
+                    {formatLbs(carbonOffset)} &times; 1000 lbs
+                  </span>
+                  <span className="calc-muted individuals-offset-co2">of CO₂</span>
+                </div>
+                <div className="calc-mini-card calc-mini-card--tall">
+                  <div className="calc-mini-head">
+                    <span className="calc-icon calc-icon--green">
+                      <svg 
+                        viewBox="0 0 24 24" 
+                        width="22" 
+                        height="22" 
+                        fill="none" 
+                        stroke="currentColor" 
+                        strokeWidth="2" 
+                        strokeLinecap="round" 
+                        strokeLinejoin="round">
+                        <circle cx="12" cy="12" r="10" />
+                        <path d="M12 6v6l4 2" />
+                      </svg>
+                    </span>
+                    <h3 className="calc-mini-title">Quantity (x1000 lbs)</h3>
+                  </div>
+                  {carbonOffset === maxCarbonOffset && (
+                    <div className="over-people-limit">
+                      <p className="over-limit-text">
+                        Maximum offset reached.
+                      </p>
+                      <p className="over-limit-text">
+                        Please 
+                        <Link to="/aboutus"> Contact Support </Link> 
+                        for larger purchases.
+                      </p>
+                    </div>
+                  )}
+                  <input 
+                    id="carbon-calc-input"
+                    type="number" 
+                    className="calc-input calc-input--card"
+                    value={carbonOffsetInput}
+                    onFocus={handleCarbonFocus}
+                    onChange={handleCarbonOffsetChange}
+                    onBlur={() => commitCarbonOffsetValue(carbonOffsetInput)}
+                    onKeyDown={handleCarbonOffsetKeyDown}
+                    onPaste={handleCarbonOffsetPaste}
+                    min="1"
+                    max={maxCarbonOffset}
+                    inputMode="numeric"
+                  />
+                  <p className="paragraph-in-card calc-small">
+                    {formatPounds(carbonOffsetPrice)} per 1000lbs of CO2
+                  </p>
+                </div>
+              </div>
+              <div className="purchased-totals calc-mini-card">
+                <div className="calc-row calc-row-big">
+                  <span className="calc-muted-big">Amount of pounds:</span> 
+                  <span className="calc-highlight">{formatLbs(amountOfPounds)}</span>
+                </div>
+                <div className="calc-row calc-row-big">
+                  <span className="calc-muted-big">Estimated Cost:</span> 
+                  <span className="calc-highlight">{formatPounds(estimatedCost)}</span>
+                </div>
+                <div className="calc-purchase-div">
+                  <button className="calc-purchase-btn link-btn">ADD TO CART</button>
+                </div>
+              </div>
+            </div>
+            <div className="left-of-card">
+              <div className="subheading-in-card">
+                <p className="paragraph-in-card individual-calc-paragraph">
+                  Enter your quantity in 1000 lbs increments. (For example, to offset 
+                  20,000 lbs, enter a quantity of “20”)
+                </p>
+                <div className="explain-calculate">
+                  <p className="paragraph-in-card individual-calc-paragraph">
+                    The average citizen in Western Countries produces between 18-42,000 lbs. 
+                    of Greenhouse Gas emissions each year, or about 1,500 to 3,500 lbs each 
+                    month. This is equivalent to the emissions from driving a car for 20,000 
+                    miles or more.
+                  </p>
+                </div>
+              </div>
+              <div className="impact-fact">
+                <span className="impact-fact-emoji">🚗</span>
+                <span className="impact-fact-text">
+                  {carsOffsetValue()}
+                </span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
