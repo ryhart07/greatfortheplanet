@@ -8,6 +8,7 @@ import appleIcon from "/images/apple_logo.svg";
 export default function LogInPage() {
   usePageTitle("Log In");
   const [passwordValue, setPasswordValue] = useState("");
+  const [demoSubmitted, setDemoSubmitted] = useState(false);
   const password = "input-field";
   const submitButton = "login-button";
   const googleLogInButton = getGoogleLogInClass();
@@ -45,13 +46,15 @@ export default function LogInPage() {
     console.log("Logging in with Apple!");
   } 
 
-  function handleLogIn() {
-    // Placeholder for log in logic
-    console.log("Logging In!");
+  function handleLogIn(e) {
+    // Demo only: stop the browser submitting the email and password
+    e.preventDefault();
+    setDemoSubmitted(true);
   }
 
   return (
     <div className="container">
+      <p>DEMO FORM FOR PORTFOLIO PURPOSES ONLY</p>
       <section className="login-section">
         <div className="card">
           <div className="log-in-text">
@@ -81,7 +84,7 @@ export default function LogInPage() {
             </div>
           </div>
           <hr className="card-seperator-line sign-up-seperator" />
-          <form className="login-form">
+          <form className="login-form" onSubmit={handleLogIn}>
             <div className="login-wrapper">
               <label className="input-label" htmlFor="email">
                 Email Address
@@ -131,13 +134,14 @@ export default function LogInPage() {
               <button
                 className={submitButton}
                 type="submit"
-                // BUG - The onClick handler is not working as expected. 
-                // It should only call handleLogIn when submitButton is true, 
-                // but it is currently calling handleLogIn regardless of the value of submitButton.
-                onClick={submitButton === true ? handleLogIn : undefined}
               >
                 Log In
               </button>
+              {demoSubmitted && (
+                <p className="card-paragraph" role="status">
+                  This is a demo, so you weren't logged in and nothing was sent.
+                </p>
+              )}
             </div>
           </form>
         </div>

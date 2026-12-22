@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { usePageTitle } from "../hooks/pageTitle";
 import { Link } from "react-router-dom";
-import { createUser } from "../services/api";
 import homePageIcon from "/images/home_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg";
 import googleIcon from "/images/google-icon.png";
 import appleIcon from "/images/apple_logo.svg";
@@ -12,6 +11,7 @@ export default function SignUpPage() {
   const [email, setEmail] = useState("");
   const [emailStatus, setEmailStatus] = useState("empty-email");
   const [passwordStatus, setPasswordStatus] = useState("empty-password");
+  const [demoSubmitted, setDemoSubmitted] = useState(false);
   const specialCharacters = "!@#$%^&*()_+{}|:\"<>?[];',./`~$£€=-\\";
   
   function getGoogleSignUpClass() {
@@ -83,19 +83,15 @@ export default function SignUpPage() {
     if (emailStatus !== "valid-email" || passwordStatus !== "valid-password") {
       console.error("Email or password is invalid");
       return;
-    } else {
-      createUser({
-        email,
-        password: passwordValue
-      })
-      .then(res => res.json())
-      .then(data => console.log(`User created with ID: ${data.id}`))
-      .catch(err => console.error(`Error creating user: ${err}`));
     }
+
+    // Demo only: nothing is sent or stored
+    setDemoSubmitted(true);
   }
 
   return (
     <div className="container">
+      <p>DEMO FORM FOR PORTFOLIO PURPOSES ONLY</p>
       <section className="login-section">
         <div className="card">
           <div className="log-in-text">
@@ -183,6 +179,11 @@ export default function SignUpPage() {
               >
                 Sign Up
               </button>
+              {demoSubmitted && (
+                <p className="card-paragraph" role="status">
+                  This is a demo, so no account was created and nothing was sent.
+                </p>
+              )}
             </div>
           </form>
         </div>
