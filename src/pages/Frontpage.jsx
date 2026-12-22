@@ -12,22 +12,38 @@ export default function HomePage() {
   const [regions, setRegions] = useState([]);
   const [loading, setLoading] = useState(true);
   const [show, setShow] = useState(false);
+  const [lastUpdated, setLastUpdated] = useState(null);
 
   const regionsCities = ["London", "Wales", "North Scotland", "Yorkshire", "North West England", "North Wales & Merseyside"];
 
-  useEffect(() => {
+  function loadRegions() {
     getRegionalIntensity()
-      .then((data) => setRegions(data.filter(region => regionsCities.includes(region.shortname))))
-      .catch(() => setRegions([]))
+      .then((data) => {
+        setRegions(data.regions.filter(region => regionsCities.includes(region.shortname)));
+        setLastUpdated(data.lastUpdated);
+      })
+      .catch(() => {
+        setRegions([]);
+        setLastUpdated(null);
+      })
       .finally(() => setLoading(false));
+  }
+
+  useEffect(() => {
+    loadRegions();
   }, []);
 
   function refreshData() {
     setLoading(true);
-    getRegionalIntensity()
-      .then((data) => setRegions(data.filter(region => regionsCities.includes(region.shortname))))
-      .catch(() => setRegions([]))
-      .finally(() => setLoading(false));
+    loadRegions();
+  }
+
+  function formatUkTime(time) {
+    return new Date(time).toLocaleString("en-GB", {
+      dateStyle: "medium",
+      timeStyle: "short",
+      timeZone: "Europe/London",
+    });
   }
 
   function levelColour(index) {
@@ -164,6 +180,11 @@ export default function HomePage() {
                     </tbody>
                   </table>
                   <div className="table-caption">
+                    {lastUpdated && !loading && (
+                      <p className="caption-text">
+                        Live data is currently unavailable. Showing the last readings, from {formatUkTime(lastUpdated)}.
+                      </p>
+                    )}
                     <div className="caption-header">
                       <div className="caption-kicker" onClick={() => setShow(!show)}>
                         <span 
